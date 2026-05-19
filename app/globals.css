@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes:
+    light --default,
+    dark --prefersdark,
+    cupcake,
+    bumblebee,
+    emerald,
+    corporate,
+    synthwave,
+    retro,
+    cyberpunk,
+    valentine,
+    aqua,
+    lofi,
+    night,
+    dracula,
+    forest,
+    autumn;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(var(--p) / 0.35), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, oklch(var(--s) / 0.2), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, oklch(var(--a) / 0.15), transparent);
+  }
+
+  .form-label-col {
+    @apply w-32 shrink-0 pt-2.5 text-sm font-medium;
+  }
+
+  .chart-container {
+    @apply min-h-[280px] w-full;
+  }
+}
