@@ -60,6 +60,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Database: edit & delete
+
+To enable **Edit** and **Delete** on concerts, run this SQL in Supabase (after the first migration):
+
+`supabase/migrations/20250519100000_concerts_update_delete_policies.sql`
+
 ## How to test
 
 1. Open the app → you should see the login page.

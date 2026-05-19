@@ -4,6 +4,8 @@ import {
   formatDate,
   formatNumber,
 } from "@/lib/concert-metrics";
+import { ArtistAlbumArt } from "./ArtistAlbumArt";
+import { ConcertCardActions } from "./ConcertCardActions";
 
 type ConcertCardProps = {
   concert: ConcertWithMetrics;
@@ -32,6 +34,8 @@ export function ConcertCard({ concert }: ConcertCardProps) {
             Fun: {concert.fun_rating}/10
           </div>
         </div>
+
+        <ArtistAlbumArt artist={concert.artist} />
 
         <p className="text-sm">
           {concert.venue} · {concert.city}, {concert.state}
@@ -76,6 +80,11 @@ export function ConcertCard({ concert }: ConcertCardProps) {
             {concert.notes}
           </p>
         )}
+
+        <ConcertCardActions
+          concertId={concert.id}
+          concertName={concert.concert_name}
+        />
       </div>
     </article>
   );

@@ -10,6 +10,12 @@
 
 This creates the `concerts` table and turns on **Row Level Security** so each user only sees their own rows.
 
+## Edit and delete (optional second migration)
+
+If you need **Edit** and **Delete** on concerts, also run:
+
+`migrations/20250519100000_concerts_update_delete_policies.sql`
+
 ## Auth for localhost
 
 **Authentication** → **URL Configuration**:

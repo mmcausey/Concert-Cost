@@ -4,12 +4,32 @@ import { Music } from "lucide-react";
 import { AuthForm } from "@/components/AuthForm";
 import { ThemeSelector } from "@/components/ThemeSelector";
 
-export default function LoginPage() {
+type LoginPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const { error } = await searchParams;
+  const showConfigHelp = error === "config";
+
   return (
     <main className="min-h-screen hero-gradient">
       <header className="flex items-center justify-end p-4 sm:p-6">
         <ThemeSelector />
       </header>
+
+      {showConfigHelp && (
+        <div className="mx-auto max-w-lg px-4 pb-4">
+          <div role="alert" className="alert alert-warning text-sm">
+            <span>
+              Supabase settings are missing on this server. Add{" "}
+              <strong>NEXT_PUBLIC_SUPABASE_URL</strong> and{" "}
+              <strong>NEXT_PUBLIC_SUPABASE_ANON_KEY</strong> in Vercel (or
+              .env.local locally), then restart.
+            </span>
+          </div>
+        </div>
+      )}
 
       <section className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 pb-16 pt-4 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-8">
         <div className="max-w-xl space-y-6 text-center lg:text-left">

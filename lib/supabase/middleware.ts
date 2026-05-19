@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { getSupabaseEnv } from "./env";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -8,16 +9,15 @@ export async function updateSession(request: NextRequest) {
     request,
   });
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const env = getSupabaseEnv();
 
-  if (!url || !key) {
+  if (!env) {
     return supabaseResponse;
   }
 
   const supabase = createServerClient(
-    url,
-    key,
+    env.url,
+    env.key,
     {
       cookies: {
         getAll() {
@@ -47,7 +47,8 @@ export async function updateSession(request: NextRequest) {
   const isProtectedRoute =
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/add") ||
-    pathname.startsWith("/concerts");
+    pathname.startsWith("/concerts") ||
+    pathname.startsWith("/year-review");
 
   if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone();
